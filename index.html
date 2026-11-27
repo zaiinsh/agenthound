@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentHound — Attack-Path Graph for AI Agents</title>
+    <style>
+      /* First-paint shell (ROUND 14, DESIGN LOCK): v4 glass, plain HTML/CSS
+         inside #root so the window shows branded content the moment the
+         document loads — before the JS bundle parses and React mounts.
+         Under a slow software renderer the bundle can take minutes; without
+         this the window sat on an empty pale-blue background with no sign
+         of life. React's createRoot replaces #root's children on mount, so
+         this shell is transient by construction. No JS, no external assets.
+         Mirrors AppShell: frosted glass window, traffic lights + padlock +
+         title on ONE slim row, rounded corners, light-blue primary. */
+      html, body { margin: 0; height: 100%; }
+      body {
+        background: linear-gradient(180deg, #e9f2fd 0%, #dce9fa 55%, #d7e5f9 100%);
+        background-attachment: fixed;
+        font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      }
+      #zeej-boot { min-height: 100vh; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; }
+      #zeej-boot .window {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(15, 23, 42, 0.09);
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(37, 99, 235, 0.08);
+        overflow: hidden;
+        display: flex; flex-direction: column; flex: 1;
+      }
+      #zeej-boot .title-row {
+        display: flex; align-items: center; gap: 16px;
+        padding: 10px 20px 12px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+      }
+      #zeej-boot .lights { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      #zeej-boot .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+      #zeej-boot .dot-red { background: #ff5f57; }
+      #zeej-boot .dot-amber { background: #febc2e; }
+      #zeej-boot .dot-green { background: #28c840; }
+      #zeej-boot .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      #zeej-boot .mark { width: 40px; height: 40px; flex: 0 0 40px; display: flex; align-items: center; justify-content: center; }
+      #zeej-boot h1 { margin: 0; font-size: 22px; font-weight: 600; color: #0f172a; line-height: 1.15; }
+      #zeej-boot p.sub { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; }
+      #zeej-boot .body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
+      #zeej-boot .card {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(15, 23, 42, 0.09);
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(37, 99, 235, 0.08);
+        padding: 32px 40px;
+        text-align: center;
+        max-width: 420px;
+      }
+      #zeej-boot p.msg { margin: 0; font-size: 13px; color: #334155; }
+      #zeej-boot .bar {
+        margin: 16px auto 0; width: 220px; height: 4px; border-radius: 999px;
+        background: #dbeafe; overflow: hidden;
+      }
+      #zeej-boot .bar i {
+        display: block; height: 100%; width: 40%;
+        background: #2563eb; border-radius: 999px;
+        animation: zeej-boot-slide 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes zeej-boot-slide { from { margin-left: 0; } to { margin-left: 60%; } }
+      #zeej-boot p.hint { margin: 16px 0 0; font-size: 12px; color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="zeej-boot">
+        <div class="window">
+          <div class="title-row">
+            <span class="lights" aria-hidden>
+              <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+            </span>
+            <span class="brand">
+              <span class="mark" aria-hidden>
+                <svg width="40" height="40" viewBox="0 0 200 240" style="display:block">
+                  <g transform="rotate(-10 100 140)">
+                    <path d="M 70 100 L 70 115 M 70 100 A 30 30 0 0 1 130 100 M 130 100 L 130 88" fill="none" stroke="#2563EB" stroke-width="11" stroke-linecap="round" />
+                    <rect x="55" y="100" width="90" height="100" rx="12" fill="#0A0E17" />
+                    <circle cx="100" cy="139" r="8" fill="#FFFFFF" />
+                    <polygon points="95.5,143 104.5,143 103,159 97,159" fill="#FFFFFF" />
+                  </g>
+                </svg>
+              </span>
+              <span>
+                <h1>AgentHound</h1>
+                <p class="sub">Attack-Path Graph for AI Agents &middot; v2.1.0</p>
+              </span>
+            </span>
+          </div>
+          <div class="body">
+            <div class="card">
+              <p class="msg">Loading lab inventory&hellip;</p>
+              <div class="bar"><i></i></div>
+              <p class="hint">Lab fixtures only &mdash; no live collection</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

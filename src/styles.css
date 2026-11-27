@@ -1,0 +1,277 @@
+/* AgentHound app-specific layout. Tokens come from @zeej/ui — no colour,
+   type-scale, or spacing overrides live here, only layout. */
+
+.ah-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zeej-space-2);
+  min-width: 0;
+}
+
+.ah-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--zeej-accent-ink);
+  background: var(--zeej-accent-soft);
+  border-radius: var(--zeej-radius-pill);
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.ah-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--zeej-label-spacing);
+  text-transform: uppercase;
+  color: var(--zeej-muted);
+  padding: 12px 0 4px;
+}
+
+.ah-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ah-note {
+  font-size: 12px;
+  color: var(--zeej-muted);
+  margin: 10px 0 0;
+}
+
+.ah-mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--zeej-muted);
+  overflow-wrap: anywhere;
+  margin: 8px 0 0;
+}
+
+/* Query library rows */
+.ah-query {
+  padding: 10px 12px;
+  border: 1px solid var(--zeej-border);
+  border-radius: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.ah-query:hover {
+  border-color: var(--zeej-accent);
+}
+
+.ah-query-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zeej-ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.ah-query-active {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--zeej-accent);
+  white-space: nowrap;
+}
+
+.ah-query-desc {
+  font-size: 12px;
+  color: var(--zeej-muted);
+  margin-top: 2px;
+}
+
+.ah-query-items {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ah-query-item {
+  font-size: 12px;
+  color: var(--zeej-ink);
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--zeej-accent-soft);
+}
+
+.ah-query-via {
+  color: var(--zeej-muted);
+}
+
+/* Graph card footer */
+.ah-path-line {
+  font-size: 13px;
+  color: var(--zeej-muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--zeej-border);
+  margin-top: 4px;
+}
+
+.ah-kpi-head {
+  font-size: 13px;
+  color: var(--zeej-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ah-kpi-head strong {
+  font-size: 15px;
+  color: var(--zeej-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ah-trend-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--zeej-muted);
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Node inspector */
+.ah-inspector-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ah-gauge {
+  flex: none;
+}
+
+.ah-gauge-num {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--zeej-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ah-inspector-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--zeej-ink);
+  overflow-wrap: anywhere;
+}
+
+.ah-inspector-sub {
+  font-size: 12px;
+  color: var(--zeej-muted);
+  margin-top: 2px;
+}
+
+.ah-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.ah-risk-note {
+  font-size: 13px;
+  color: var(--zeej-ink);
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+.ah-perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.ah-perm-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--zeej-label-spacing);
+  text-transform: uppercase;
+  color: var(--zeej-muted);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--zeej-border);
+}
+
+.ah-perm-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--zeej-border);
+  color: var(--zeej-ink);
+  overflow-wrap: anywhere;
+}
+
+.ah-perm-risk {
+  font-weight: 600;
+}
+
+.ah-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.ah-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--zeej-accent-ink);
+  background: var(--zeej-accent-soft);
+  border-radius: var(--zeej-radius-pill);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.ah-timeline {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ah-timeline-row {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--zeej-ink);
+  line-height: 1.45;
+}
+
+.ah-timeline-time {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--zeej-muted);
+  flex: none;
+}
+
+.ah-inspector-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.ah-node-edges {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ah-node-edge {
+  font-size: 12px;
+  color: var(--zeej-ink);
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--zeej-accent-soft);
+  overflow-wrap: anywhere;
+}
